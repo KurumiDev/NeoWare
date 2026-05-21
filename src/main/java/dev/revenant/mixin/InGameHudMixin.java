@@ -1,0 +1,24 @@
+package dev.revenant.mixin;
+
+import dev.revenant.client.RevenantClient;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.hud.InGameHud;
+import net.minecraft.client.render.RenderTickCounter;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(InGameHud.class)
+public abstract class InGameHudMixin {
+    @Inject(method = "render", at = @At("TAIL"))
+    private void revenant$renderHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo info) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.options.hudHidden || client.player == null || RevenantClient.getInstance() == null) {
+            return;
+        }
+
+        RevenantClient.getInstance().hud().render(context, 0.0F);
+    }
+}
