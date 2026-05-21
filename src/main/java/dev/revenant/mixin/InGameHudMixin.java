@@ -19,6 +19,6 @@ public abstract class InGameHudMixin {
             return;
         }
 
-        RevenantClient.getInstance().hud().render(context, 0.0F);
+        RevenantClient.getInstance().hud().render(context, tickCounter.getTickProgress(false));
     }
 }

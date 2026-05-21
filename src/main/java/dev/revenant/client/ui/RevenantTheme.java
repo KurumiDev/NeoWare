@@ -18,14 +18,14 @@ public record RevenantTheme(
         return new RevenantTheme(
                 ColorUtil.rgba(8, 10, 14, 255),
                 ColorUtil.rgba(3, 4, 7, 255),
-                ColorUtil.rgba(20, 23, 31, 230),
-                ColorUtil.rgba(31, 35, 45, 238),
-                ColorUtil.rgba(45, 50, 62, 245),
-                ColorUtil.rgba(241, 244, 248, 255),
-                ColorUtil.rgba(143, 151, 164, 255),
-                ColorUtil.rgba(176, 145, 255, 255),
-                ColorUtil.rgba(176, 145, 255, 46),
-                ColorUtil.rgba(255, 255, 255, 22)
+                ColorUtil.rgba(13, 15, 20, 226),
+                ColorUtil.rgba(22, 24, 31, 238),
+                ColorUtil.rgba(38, 41, 50, 242),
+                ColorUtil.rgba(244, 246, 249, 255),
+                ColorUtil.rgba(158, 164, 174, 255),
+                ColorUtil.rgba(88, 232, 218, 255),
+                ColorUtil.rgba(88, 232, 218, 42),
+                ColorUtil.rgba(255, 255, 255, 24)
         );
     }
 }

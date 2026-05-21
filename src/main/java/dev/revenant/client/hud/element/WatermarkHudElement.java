@@ -13,9 +13,11 @@ public final class WatermarkHudElement extends AbstractHudElement {
     @Override
     public void render(HudRenderContext context) {
         RevenantTheme theme = context.renderer().theme();
-        context.renderer().roundedRect(context.draw(), x, y, 91, 23, 7, theme.surface());
-        context.renderer().border(context.draw(), x, y, 91, 23, theme.border());
-        context.renderer().text(context.draw(), RevenantClient.NAME, x + 9, y + 7, theme.textPrimary());
-        context.renderer().text(context.draw(), "alpha", x + 61, y + 7, theme.accent());
+        int width = context.renderer().textWidth(RevenantClient.NAME) + 44;
+        int centerX = (context.width() - width) / 2;
+        context.renderer().roundedRect(context.draw(), centerX, y, width, 22, 10, theme.surface());
+        context.renderer().border(context.draw(), centerX, y, width, 22, theme.border());
+        context.renderer().roundedRect(context.draw(), centerX + 10, y + 7, 8, 8, 4, theme.accent());
+        context.renderer().text(context.draw(), RevenantClient.NAME, centerX + 24, y + 7, theme.textPrimary());
     }
 }

@@ -23,15 +23,12 @@ public final class RenderService {
     }
 
     public void verticalGradient(DrawContext context, int x, int y, int width, int height, int top, int bottom) {
-        for (int row = 0; row < height; row++) {
-            float progress = height <= 1 ? 1.0F : row / (float) (height - 1);
-            context.fill(x, y + row, x + width, y + row + 1, ColorUtil.lerp(top, bottom, progress));
-        }
+        context.fillGradient(x, y, x + width, y + height, top, bottom);
     }
 
     public void panel(DrawContext context, int x, int y, int width, int height) {
-        rect(context, x, y, width, height, theme.surface());
-        border(context, x, y, width, height, theme.border());
+        roundedRect(context, x, y, width, height, 9, theme.surface());
+        roundedBorder(context, x, y, width, height, 9, theme.border());
     }
 
     public void rect(DrawContext context, int x, int y, int width, int height, int color) {
@@ -50,6 +47,20 @@ public final class RenderService {
         }
     }
 
+    public void roundedBorder(DrawContext context, int x, int y, int width, int height, int radius, int color) {
+        border(context, x, y, width, height, color);
+    }
+
+    public void softPanel(DrawContext context, int x, int y, int width, int height, int radius) {
+        roundedRect(context, x + 1, y + 2, width, height, radius, ColorUtil.rgba(0, 0, 0, 64));
+        roundedRect(context, x, y, width, height, radius, theme.surface());
+        border(context, x, y, width, height, theme.border());
+    }
+
+    public void accentLine(DrawContext context, int x, int y, int height) {
+        roundedRect(context, x, y, 3, height, 2, theme.accent());
+    }
+
     public void border(DrawContext context, int x, int y, int width, int height, int color) {
         context.fill(x, y, x + width, y + 1, color);
         context.fill(x, y + height - 1, x + width, y + height, color);
@@ -65,6 +76,10 @@ public final class RenderService {
     public void text(DrawContext context, Text text, int x, int y, int color) {
         TextRenderer renderer = MinecraftClient.getInstance().textRenderer;
         context.drawTextWithShadow(renderer, text, x, y, color);
+    }
+
+    public int textWidth(String text) {
+        return MinecraftClient.getInstance().textRenderer.getWidth(text);
     }
 
     public void centeredText(DrawContext context, String text, int centerX, int y, int color) {

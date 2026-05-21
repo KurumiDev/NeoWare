@@ -1,6 +1,9 @@
 package dev.revenant.client.hud;
 
 import dev.revenant.client.hud.element.FpsHudElement;
+import dev.revenant.client.hud.element.KeybindHudElement;
+import dev.revenant.client.hud.element.NotificationHudElement;
+import dev.revenant.client.hud.element.PotionHudElement;
 import dev.revenant.client.hud.element.WatermarkHudElement;
 import dev.revenant.client.render.RenderService;
 import java.util.ArrayList;
@@ -19,6 +22,9 @@ public final class HudManager {
 
     public void initialize() {
         register(new WatermarkHudElement());
+        register(new KeybindHudElement());
+        register(new PotionHudElement());
+        register(new NotificationHudElement());
         register(new FpsHudElement());
     }
 

@@ -12,9 +12,12 @@ public final class FpsHudElement extends AbstractHudElement {
     @Override
     public void render(HudRenderContext context) {
         RevenantTheme theme = context.renderer().theme();
-        String text = context.client().getCurrentFps() + " fps";
-        int width = context.client().textRenderer.getWidth(text) + 18;
-        context.renderer().roundedRect(context.draw(), x, y, width, 20, 6, theme.surface());
-        context.renderer().text(context.draw(), text, x + 9, y + 6, theme.textSecondary());
+        String text = context.client().getCurrentFps() + " FPS";
+        int width = context.client().textRenderer.getWidth(text) + 29;
+        int rightX = context.width() - width - 10;
+        context.renderer().roundedRect(context.draw(), rightX, y, width, 20, 7, theme.surface());
+        context.renderer().border(context.draw(), rightX, y, width, 20, theme.border());
+        context.renderer().roundedRect(context.draw(), rightX + 9, y + 7, 6, 6, 3, theme.accent());
+        context.renderer().text(context.draw(), text, rightX + 20, y + 6, theme.textSecondary());
     }
 }
