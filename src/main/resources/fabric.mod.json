@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "revenant",
+  "version": "${version}",
+  "name": "Revenant",
+  "description": "A modern Fabric client foundation for Minecraft 1.21.11.",
+  "authors": [
+    "asterix"
+  ],
+  "contact": {
+    "sources": "https://github.com/KurumiDev/NeoWare"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.revenant.client.RevenantClient"
+    ]
+  },
+  "mixins": [
+    "revenant.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.4+1.21.11"
+  }
+}
