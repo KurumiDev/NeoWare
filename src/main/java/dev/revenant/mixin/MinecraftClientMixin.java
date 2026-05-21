@@ -17,7 +17,7 @@ public abstract class MinecraftClientMixin {
 
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
     private void revenant$replaceTitleScreen(Screen screen, CallbackInfo info) {
-        if (screen instanceof TitleScreen && !(screen instanceof RevenantMainMenuScreen) && !revenant$replacingTitle) {
+        if (screen != null && screen.getClass() == TitleScreen.class && !revenant$replacingTitle) {
             revenant$replacingTitle = true;
             ((MinecraftClient) (Object) this).setScreen(new RevenantMainMenuScreen());
             revenant$replacingTitle = false;

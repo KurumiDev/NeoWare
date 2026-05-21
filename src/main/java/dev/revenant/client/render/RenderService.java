@@ -23,10 +23,7 @@ public final class RenderService {
     }
 
     public void verticalGradient(DrawContext context, int x, int y, int width, int height, int top, int bottom) {
-        for (int row = 0; row < height; row++) {
-            float progress = height <= 1 ? 1.0F : row / (float) (height - 1);
-            context.fill(x, y + row, x + width, y + row + 1, ColorUtil.lerp(top, bottom, progress));
-        }
+        context.fillGradient(x, y, x + width, y + height, top, bottom);
     }
 
     public void panel(DrawContext context, int x, int y, int width, int height) {
